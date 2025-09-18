@@ -49,10 +49,48 @@ routes.post('/', (req, res) => {
             "price": parseInt(req.query.price),
             "category": req.query.category,
             "ingredients": req.query.ingredients.split(","),
-        "available": true
+            "available": true
         }
     );
     res.send(`Pizza with name ${req.query.name} and id ${req.query.id} added successfully`);
+});
+
+routes.put('/:id',(req,res)=>{
+    const id = parseInt(req.params.id);
+    let filtered_pizzas = pizzas.filter(u => u.id === id);
+    if (filtered_pizzas.length > 0){
+        let filtered_pizza = filtered_pizzas[0];
+        let name = req.query.name;
+        let description = req.query.description;
+        let price = req.query.price;
+        let category = req.query.category;
+        let ingredients = req.query.ingredients;
+        let available = req.query.available;
+        if(name){
+            filtered_pizza.name = name;
+        }
+        if(description){
+            filtered_pizza.description = description;
+        }
+        if(price){
+            filtered_pizza.price = parseInt(price);
+        }
+        if(category){
+            filtered_pizza.category = category;
+        }
+        if(ingredients){
+            filtered_pizza.ingredients = ingredients.split(",");
+        }
+        if(available){
+            filtered_pizza.available = (available.toLowerCase() === 'true');
+        }
+        
+        pizzas=pizzas.filter((pizza) => pizza.id != id);
+        pizzas.push(filtered_pizza);
+        res.send(`Pizza with the id  ${id} updated.`);
+    }else{
+        res.send(`Pizza with the id  ${id} not found.`);
+    }
 });
 
 routes.get('/',(req,res)=>{
