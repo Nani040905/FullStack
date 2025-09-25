@@ -1,0 +1,82 @@
+# SQL Questions and Answers
+
+## Basic SQL Operations (10 Questions)
+
+**1. Retrieve all customers from the USA.**
+```sql
+SELECT * FROM customers WHERE country = 'USA';
+```
+
+**2. Find all orders with an amount greater than 500.**
+```sql
+SELECT * FROM orders WHERE amount > 500;
+```
+
+**3. Get all customers who are younger than 25 years old.**
+```sql
+SELECT * FROM customers WHERE age < 25;
+```
+
+**4. Find all shipping records with "Pending" status.**
+```sql
+SELECT * FROM shippings WHERE status = 'Pending';
+```
+
+**5. List all customers ordered by age in descending order.**
+```sql
+SELECT * FROM customers ORDER BY age DESC;
+```
+
+**6. Show all orders sorted by amount from highest to lowest.**
+```sql
+SELECT * FROM orders ORDER BY amount DESC;
+```
+
+**7. Count the number of customers in each country.**
+```sql
+SELECT country, COUNT(*) FROM customers GROUP BY country;
+```
+
+**8. Calculate the total order amount for each customer_id.**
+```sql
+SELECT customer_id, SUM(amount) FROM orders GROUP BY customer_id;
+```
+
+**9. Add a new customer with customer_id=6, first_name="Sarah", last_name="Johnson", age=29, country="Canada".**
+```sql
+INSERT INTO customers (customer_id, first_name, last_name, age, country) 
+VALUES (6, 'Sarah', 'Johnson', 29, 'Canada');
+```
+
+**10. Update the shipping status from "Pending" to "Shipped" for shipping_id=2, then delete the order record where order_id=5.**
+```sql
+UPDATE shippings SET status = 'Shipped' WHERE shipping_id = 2;
+DELETE FROM orders WHERE order_id = 5;
+```
+
+## Combined Operations (5 Questions)
+
+**1. Find all customers from the UK who are older than 20, ordered by age in ascending order.**
+```sql
+SELECT * FROM customers WHERE country = 'UK' AND age > 20 ORDER BY age;
+```
+
+**2. Get all orders with amount less than 1000, grouped by customer_id, and ordered by total amount.**
+```sql
+SELECT customer_id, SUM(amount) as total_amount FROM orders WHERE amount < 1000 GROUP BY customer_id ORDER BY total_amount;
+```
+
+**3. Find customers younger than 30, group them by country, count them, and order by count in descending order.**
+```sql
+SELECT country, COUNT(*) as customer_count FROM customers WHERE age < 30 GROUP BY country ORDER BY customer_count DESC;
+```
+
+**4. Get all orders where amount is greater than 250, group by customer_id, show average amount, and order by customer_id.**
+```sql
+SELECT customer_id, AVG(amount) as avg_amount FROM orders WHERE amount > 250 GROUP BY customer_id ORDER BY customer_id;
+```
+
+**5. Find all customers whose first name starts with 'J', group by country, count them, and order by country alphabetically.**
+```sql
+SELECT country, COUNT(*) as name_count FROM customers WHERE first_name LIKE 'J%' GROUP BY country ORDER BY country;
+```
