@@ -1,0 +1,153 @@
+-- ===============================================
+-- Complete MySQL Database Setup Script
+-- ===============================================
+
+-- 1. CREATE DATABASE
+-- ===============================================
+DROP DATABASE IF EXISTS sample_db;
+CREATE DATABASE sample_db;
+USE sample_db;
+
+-- 2. CREATE TABLE
+-- ===============================================
+CREATE TABLE employees (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    name VARCHAR(100) NOT NULL,
+    email VARCHAR(100) UNIQUE NOT NULL,
+    department VARCHAR(50),
+    salary DECIMAL(10,2),
+    hire_date DATE,
+    is_active BOOLEAN DEFAULT TRUE,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
+-- 3. INSERT DUMMY DATA
+-- ===============================================
+INSERT INTO employees (name, email, department, salary, hire_date, is_active) VALUES
+('John Doe', 'john.doe@company.com', 'Engineering', 75000.00, '2023-01-15', TRUE),
+('Jane Smith', 'jane.smith@company.com', 'Marketing', 65000.00, '2023-02-20', TRUE),
+('Mike Johnson', 'mike.johnson@company.com', 'Sales', 58000.00, '2023-03-10', TRUE),
+('Sarah Wilson', 'sarah.wilson@company.com', 'HR', 62000.00, '2023-04-05', FALSE),
+('David Brown', 'david.brown@company.com', 'Engineering', 80000.00, '2023-05-12', TRUE),
+('Lisa Davis', 'lisa.davis@company.com', 'Finance', 70000.00, '2023-06-18', TRUE),
+('Tom Miller', 'tom.miller@company.com', 'Sales', 55000.00, '2023-07-22', TRUE),
+('Anna Garcia', 'anna.garcia@company.com', 'Marketing', 67000.00, '2023-08-30', TRUE),
+('Robert Taylor', 'robert.taylor@company.com', 'Engineering', 82000.00, '2023-09-14', TRUE),
+('Emily Chen', 'emily.chen@company.com', 'Finance', 73000.00, '2023-10-08', TRUE),
+('James Anderson', 'james.anderson@company.com', 'Sales', 59000.00, '2023-11-20', FALSE),
+('Maria Rodriguez', 'maria.rodriguez@company.com', 'HR', 64000.00, '2023-12-05', TRUE);
+
+-- 4. VERIFICATION QUERIES
+-- ===============================================
+
+-- Show all tables in the database
+SHOW TABLES;
+
+-- Show table structure
+DESCRIBE employees;
+
+-- 5. BASIC SELECT QUERIES
+-- ===============================================
+
+-- Select all records
+SELECT 'All Employees:' as Query_Type;
+SELECT * FROM employees;
+
+-- Select specific columns
+SELECT 'Name, Department and Salary:' as Query_Type;
+SELECT name, department, salary FROM employees;
+
+-- 6. CONDITIONAL SELECT QUERIES
+-- ===============================================
+
+-- Active employees only
+SELECT 'Active Employees Only:' as Query_Type;
+SELECT * FROM employees WHERE is_active = TRUE;
+
+-- Engineering department only
+SELECT 'Engineering Department:' as Query_Type;
+SELECT * FROM employees WHERE department = 'Engineering';
+
+-- Salary greater than 65000
+SELECT 'High Salary Employees (>65000):' as Query_Type;
+SELECT name, department, salary FROM employees WHERE salary > 65000;
+
+-- Employees hired after June 2023
+SELECT 'Recently Hired (After June 2023):' as Query_Type;
+SELECT name, hire_date, department FROM employees WHERE hire_date > '2023-06-01';
+
+-- 7. SORTING QUERIES
+-- ===============================================
+
+-- Order by salary (highest first)
+SELECT 'Employees by Salary (Highest First):' as Query_Type;
+SELECT name, department, salary FROM employees ORDER BY salary DESC;
+
+-- Order by hire date (newest first)
+SELECT 'Employees by Hire Date (Newest First):' as Query_Type;
+SELECT name, hire_date, department FROM employees ORDER BY hire_date DESC;
+
+-- 8. AGGREGATION QUERIES
+-- ===============================================
+
+-- Count employees by department
+SELECT 'Employee Count by Department:' as Query_Type;
+SELECT department, COUNT(*) as employee_count 
+FROM employees 
+GROUP BY department 
+ORDER BY employee_count DESC;
+
+-- Average salary by department
+SELECT 'Average Salary by Department:' as Query_Type;
+SELECT department, 
+       ROUND(AVG(salary), 2) as avg_salary,
+       COUNT(*) as employee_count
+FROM employees 
+GROUP BY department 
+ORDER BY avg_salary DESC;
+
+-- Total salary expenses
+SELECT 'Total Company Salary Expenses:' as Query_Type;
+SELECT SUM(salary) as total_salary_expenses,
+       AVG(salary) as average_salary,
+       COUNT(*) as total_employees
+FROM employees;
+
+-- 9. ADVANCED QUERIES
+-- ===============================================
+
+-- Employees with above-average salary
+SELECT 'Above Average Salary Employees:' as Query_Type;
+SELECT name, department, salary 
+FROM employees 
+WHERE salary > (SELECT AVG(salary) FROM employees)
+ORDER BY salary DESC;
+
+-- Department-wise salary statistics
+SELECT 'Department Salary Statistics:' as Query_Type;
+SELECT department,
+       MIN(salary) as min_salary,
+       MAX(salary) as max_salary,
+       ROUND(AVG(salary), 2) as avg_salary,
+       COUNT(*) as employee_count
+FROM employees 
+GROUP BY department
+ORDER BY avg_salary DESC;
+
+-- Active vs Inactive employee summary
+SELECT 'Active vs Inactive Summary:' as Query_Type;
+SELECT 
+    CASE 
+        WHEN is_active = TRUE THEN 'Active'
+        ELSE 'Inactive'
+    END as status,
+    COUNT(*) as count,
+    ROUND(AVG(salary), 2) as avg_salary
+FROM employees 
+GROUP BY is_active;
+
+-- ===============================================
+-- Script Complete!
+-- ===============================================
+
+SELECT 'Database setup completed successfully!' as Status;
